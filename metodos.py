@@ -76,3 +76,23 @@ print("\nMÉTODO DE NEWTON-RAPHSON:")
 print(f"Raíz aproximada: {result_newton:.6f}")
 print(f"Tiempo de ejecución: {time_newton:.6f} segundos")
 print(f"Iteraciones: {len(iter_newton)}")
+
+
+# Gráfico comparativo
+iterations_bisec = [it[0] for it in iter_bisec]
+error_bisec = [it[2] for it in iter_bisec]
+
+iterations_newton = [it[0] for it in iter_newton]
+error_newton = [it[2] for it in iter_newton]
+
+plt.figure(figsize=(10, 6))
+plt.plot(iterations_bisec, error_bisec, 'bo-', label='Bisección')
+plt.plot(iterations_newton, error_newton, 'ro-', label='Newton-Raphson')
+plt.xlabel('Iteraciones')
+plt.ylabel('Error absoluto')
+plt.title('Comparación de Convergencia')
+plt.legend()
+plt.grid(True)
+plt.yscale('log')
+plt.savefig('convergencia.png')
+plt.show()
